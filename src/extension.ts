@@ -117,29 +117,26 @@ function toContextPack(card: any, checklists: any[]): string {
 	const checklistMd = (checklists ?? [])
 		.map((cl: any) => {
 			const items = (cl.checkItems ?? []).map((i: any) => `- [${i.state === 'complete' ? 'x' : ' '}] ${i.name}`).join('\n');
-			return `### ${cl.name}\n${items || '_No items_'}\n`;
+			return items ? `### ${cl.name}\n${items}\n` : null;
 		})
+		.filter(Boolean)
 		.join('\n');
 
 	const comments = (card.actions ?? []).map((a: any) => `- ${a.date?.slice(0, 10)}: ${a.data?.text ?? ''}`).join('\n');
 
-	return [
+	const parts: string[] = [
 		'```md',
 		`# Trello Context`,
 		`**Title:** ${card.name}`,
-		card.url ? `**URL:** ${card.url}` : '',
-		labels.length ? `**Labels:** ${labels.join(', ')}` : '',
-		due ? `**Due:** ${due}` : '',
-		'',
-		`## Description`,
-		(card.desc || '_No description_'),
-		'',
-		checklists?.length ? `## Checklists\n${checklistMd}` : '## Checklists\n_No checklists_',
-		'',
-		`## Recent comments`,
-		comments || '_No recent comments_',
-		'```'
-	].filter(Boolean).join('\n');
+	];
+	if (card.url) parts.push(`**URL:** ${card.url}`);
+	if (labels.length) parts.push(`**Labels:** ${labels.join(', ')}`);
+	if (due) parts.push(`**Due:** ${due}`);
+	if (card.desc) { parts.push('', `## Description`, card.desc); }
+	if (checklists?.length) { parts.push('', `## Checklists`, checklistMd); }
+	if (comments) { parts.push('', `## Recent comments`, comments); }
+	parts.push('```');
+	return parts.join('\n');
 }
 
 function stripMarkdownFence(md: string) {

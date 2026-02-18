@@ -1,71 +1,49 @@
-# trello-copilot README
+# Trello Copilot
 
-This is the README for your extension "trello-copilot". After writing up a brief description, we recommend including the following sections.
+Trello Copilot is a VS Code extension that integrates Trello card context directly into GitHub Copilot. It allows you to quickly fetch Trello card details, descriptions, checklists, and recent comments, and turn them into chat-ready context for your AI interactions.
 
 ## Features
 
-Describe specific features of your extension including screenshots of your extension in action. Image paths are relative to this README file.
+- **Trello Chat Participant**: Mention `@trello` in the Chat view to interact with Trello.
+- **Attach Card Context**: Use `@trello /attach <card-url>` to fetch full card details (Title, Description, Labels, Due Date, Checklists, and Recent Comments) and format them as Markdown for Copilot.
+- **Copy to Clipboard**: Whenever context is fetched, it is automatically copied to your clipboard for easy pasting into other chat prompts.
+- **Secure Credentials**: Uses VS Code's Secret Storage to keep your Trello API Key and Token safe.
 
-For example if there is an image subfolder under your extension project workspace:
+## Getting Started
 
-\!\[feature X\]\(images/feature-x.png\)
+### 1. Get Trello Credentials
+To use this extension, you need a Trello API Key and an API Token.
+- Visit [Trello Power-Up Admin Dashboard](https://trello.com/app-key) to get your API Key.
+- Follow the instructions on that page to generate a personal Token.
 
-> Tip: Many popular extensions utilize animations. This is an excellent way to show off your extension! We recommend short, focused animations that are easy to follow.
+### 2. Configure the Extension
+Open the Command Palette (`Ctrl+Shift+P` or `Cmd+Shift+P`) and run:
+- **Trello: Set Credentials**: Enter your Trello API Key and Token when prompted.
 
-## Requirements
+You can also use:
+- **Trello: Clear Credentials**: To remove your stored Trello credentials.
 
-If you have any requirements or dependencies, add a section describing those and how to install and configure them.
+### 3. Usage
+In the Copilot Chat view:
+1. Type `@trello /attach ` followed by a Trello card URL (e.g., `https://trello.com/c/v9eqAHMX/...`) or a card's shortLink/ID.
+2. The extension will fetch the card data and display it as a formatted Markdown block.
+3. The content is also copied to your clipboard.
 
-## Extension Settings
+## Extension Commands
 
-Include if your extension adds any VS Code settings through the `contributes.configuration` extension point.
+This extension contributes the following commands:
 
-For example:
-
-This extension contributes the following settings:
-
-* `myExtension.enable`: Enable/disable this extension.
-* `myExtension.thing`: Set to `blah` to do something.
-
-## Known Issues
-
-Calling out known issues can help limit users opening duplicate issues against your extension.
+* `trello.setCredentials`: Set Trello API Key and Token.
+* `trello.clearCredentials`: Clear Trello API Key and Token.
 
 ## Release Notes
 
-Users appreciate release notes as you update your extension.
-
-### 1.0.0
-
-Initial release of ...
-
-### 1.0.1
-
-Fixed issue #.
-
-### 1.1.0
-
-Added features X, Y, and Z.
+### 0.0.1
+- Initial release with `@trello` chat participant and `/attach` command.
+- Support for fetching card details, checklists, and recent comments.
+- Secure secret storage for Trello credentials.
+- Automatic clipboard copy of fetched context.
 
 ---
-
-## Following extension guidelines
-
-Ensure that you've read through the extensions guidelines and follow the best practices for creating your extension.
-
-* [Extension Guidelines](https://code.visualstudio.com/api/references/extension-guidelines)
-
-## Working with Markdown
-
-You can author your README using Visual Studio Code. Here are some useful editor keyboard shortcuts:
-
-* Split the editor (`Cmd+\` on macOS or `Ctrl+\` on Windows and Linux).
-* Toggle preview (`Shift+Cmd+V` on macOS or `Shift+Ctrl+V` on Windows and Linux).
-* Press `Ctrl+Space` (Windows, Linux, macOS) to see a list of Markdown snippets.
-
-## For more information
-
-* [Visual Studio Code's Markdown Support](http://code.visualstudio.com/docs/languages/markdown)
-* [Markdown Syntax Reference](https://help.github.com/articles/markdown-basics/)
 
 **Enjoy!**

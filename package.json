@@ -9,14 +9,28 @@
   "categories": [
     "Other"
   ],
-  "activationEvents": [],
+  "activationEvents": [
+    "onChatParticipant:trello"
+  ],
   "main": "./out/extension.js",
   "contributes": {
+    "chatParticipants": [
+      {
+        "id": "trello",
+        "name": "Trello",
+        "description": "Fetches Trello cards and turns them into chat-ready context.",
+        "commands": [
+          { "name": "attach", "description": "Attach a Trello card URL/shortLink as context" }
+        ]
+      }
+    ],
     "commands": [
       {
         "command": "trello-copilot.helloWorld",
         "title": "Hello World"
-      }
+      },
+      { "command": "trello.setCredentials", "title": "Trello: Set Credentials" },
+      { "command": "trello.clearCredentials", "title": "Trello: Clear Credentials" }
     ]
   },
   "scripts": {
